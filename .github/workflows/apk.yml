@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ms_Android.zip -d src
+      - run: unzip -o ms_Android.zip2 -d src
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
