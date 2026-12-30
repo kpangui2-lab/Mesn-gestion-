@@ -6,9 +6,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o ms_Android.zip -d src
-      # Ajout de la liaison verset.json
-      - run: |
-          sed -i 's|private static final String VERSE_URL = ".*"|private static final String VERSE_URL = "https://raw.githubusercontent.com/kpangui2-lab/Mesn-gestion-/main/verset.json"|' src/MESN_Gestion_Android/app/src/main/java/ci/mesn/gestion/MainActivity.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -16,8 +13,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: gradle -p "$(dirname "$(find src -name "build.gradle")")" assembleDebug
+      - run: gradle -p src/MESN_Gestion_Android assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: MESN-Gestion-apk
-          path: src/**/app-debug.apk
+          path: src/MESN_Gestion_Android/app/build/outputs/apk/debug/app-debug.apk
